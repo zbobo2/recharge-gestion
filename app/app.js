@@ -1,7 +1,7 @@
 /* Recharge Gestion — UI. Business math lives in calc.js, storage in db.js. */
 (function () {
   'use strict';
-  var VERSION = '1.1.0';
+  var VERSION = '1.2.0';
   var D = DB.data;
   var S = null; // settings record
 
@@ -93,6 +93,7 @@
     resetOps: ['Ventes, paiements, stock, dépenses (garder clients)', 'المبيعات، الخلاص، الستوك، المصاريف (نخليو الكليان)'],
     resetAll: ['Tout, clients compris (garder réglages)', 'كلشي حتى الكليان (نخليو الإعدادات)'],
     resetSure: ['Sûr ? Cette action efface les données de ce téléphone.', 'متأكد؟ هادشي كيمسح المعطيات من هاد التيليفون.'], resetDone: ['Données effacées', 'المعطيات تمسحو'],
+    detailTitle: ['Détail des ventes', 'تفاصيل المبيعات'],
     pinPrompt: ['Nouveau code (4 chiffres min.)', 'كود جديد (4 أرقام على الأقل)'], cashIn: ['Encaissé', 'مقبوض']
   };
   function t(k) { var v = L[k]; return v ? v[S && S.lang === 'ar' ? 1 : 0] : k; }
@@ -575,6 +576,43 @@
     h += '<tr class="tot"><td>' + t('amount') + '</td>' + ops.map(function (k) { return '<td>' + fmt(g.col[k] ? g.col[k].amount : 0) + '</td>'; }).join('') + '<td>' + fmt(g.total.amount) + '</td></tr></table>';
     return h;
   }
+  /** Every sale of the day, one block per client visit, one line per card type. */
+  function saleLinesOf(sale) {
+    return sale.lines.filter(function (l) { return l.qty > 0; }).slice().sort(function (a, b) {
+      return S.operators.map(function (o) { return o.id; }).indexOf(a.op) - S.operators.map(function (o) { return o.id; }).indexOf(b.op) || a.denom - b.denom;
+    }).map(function (l) {
+      var pct = sale.pcts[l.op] || 0, face = l.qty * l.denom;
+      return { op: l.op, denom: l.denom, qty: l.qty, pct: pct, face: face, amount: Calc.r2(face * (1 - pct / 100)) };
+    });
+  }
+  function detailHtml(sales) {
+    var list = sales.filter(function (s) { return s.status !== 'cancelled'; }).sort(function (a, b) { return a.date.localeCompare(b.date); });
+    if (!list.length) return '<p class="muted center">' + t('noData') + '</p>';
+    return list.map(function (s, i) {
+      var rows = saleLinesOf(s).map(function (l) {
+        return '<tr><td><span class="dot" style="background:' + op(l.op).color + '"></span> ' + esc(op(l.op).name) + ' <b>' + fmt(l.denom) + ' DH</b></td><td>×' + fmt(l.qty) + '</td>' +
+          '<td class="muted small">' + fmt(l.face) + ' −' + fmt(l.pct) + '%</td><td><b>' + fmt(l.amount) + '</b></td></tr>';
+      }).join('');
+      return '<div class="sd" data-a="saleActions" data-id="' + s.id + '"><div class="row nowrap"><span class="badge grey">#' + (i + 1) + '</span><b class="grow">' + esc(s.clientName || t('walkIn')) + '</b>' +
+        '<span class="small muted">' + hm(s.date) + '</span></div><table class="t sdt">' + rows + '</table>' +
+        '<div class="row nowrap small"><span class="grow">' + t('paid') + ' ' + dh(s.paid) + (s.credit ? ' · <span class="red">' + t('credit') + ' ' + dh(s.credit) + '</span>' : '') + '</span><b>' + dh(s.total) + '</b></div></div>';
+    }).join('');
+  }
+  function detailText(day) {
+    var list = D.sales.filter(function (s) { return s.day === day && s.status !== 'cancelled'; }).sort(function (a, b) { return a.date.localeCompare(b.date); });
+    var out = [t('detailTitle') + ' — ' + dmy(day)];
+    list.forEach(function (s, i) {
+      out.push('');
+      out.push('#' + (i + 1) + ' ' + hm(s.date) + ' ' + (s.clientName || t('walkIn')));
+      saleLinesOf(s).forEach(function (l) { out.push('  ' + op(l.op).name + ' ' + l.denom + ' DH ×' + l.qty + ' = ' + dh(l.amount)); });
+      out.push('  Total ' + dh(s.total) + (s.credit ? ' (' + t('credit') + ' ' + dh(s.credit) + ')' : ''));
+    });
+    var g = Calc.denomGrid(list, S);
+    out.push(''); out.push(t('denomsSold') + ' :');
+    g.ops.forEach(function (k) { g.denoms.forEach(function (d) { var c = g.cell[k] && g.cell[k][d]; if (c && c.qty) out.push('  ' + op(k).name + ' ' + d + ' DH ×' + c.qty + ' = ' + dh(c.amount)); }); });
+    out.push(t('sales') + ' : ' + dh(list.reduce(function (a, s) { return a + s.total; }, 0)) + ' · ' + g.total.qty + ' ' + t('cards'));
+    return out.join('\n');
+  }
   function kpiHtml(items) {
     return '<div class="kpis">' + items.map(function (x) {
       return '<div class="kpi"><div class="kl">' + x[0] + '</div><div class="kn ' + (x[2] || '') + '">' + x[1] + '</div>' + (x[3] ? '<div class="ks">' + x[3] + '</div>' : '') + '</div>';
@@ -594,6 +632,8 @@
       [t('netProfit').split(' (')[0], s.netProfit === null ? '—' : dh(s.netProfit), 'green', s.profit === null ? t('profitShort') : t('expensesT') + ' ' + fmt(s.expensesTotal)]
     ]);
     h += '<div class="card"><h3>🧾 ' + t('denomsSold') + '</h3>' + gridHtml(daySales) + '</div>';
+    h += '<div class="card"><div class="row nowrap"><h3 class="grow">📋 ' + t('detailTitle') + ' (' + daySales.filter(function (x) { return x.status !== 'cancelled'; }).length + ')</h3>' +
+      '<button class="btn sm" data-a="shareDetail">' + t('share') + '</button></div>' + detailHtml(daySales) + '</div>';
     // 1. cash
     h += '<div class="card"><h3>💵 ' + t('cash') + '</h3><label class="f">' + t('openingCash') + '</label><input data-c="openingCash" inputmode="decimal" ' + dis + ' value="' + (rec.openingCash != null ? rec.openingCash : '') + '">' +
       (prev && rec.openingCash == null && !closed ? '<div class="small muted">' + t('yesterdayCounted') + dh(prev.countedCash) + ' <button class="btn sm" data-a="useLastCount" data-v="' + prev.countedCash + '">' + t('use') + '</button></div>' : '') +
@@ -979,6 +1019,7 @@
       await DB.clearStores(list);
       st.draft = emptyDraft(); saveDraft(); st.tab = 'vente'; toast(t('resetDone')); render();
     },
+    shareDetail: function () { shareText(detailText(st.closeDay || today())); },
     gridMode: function (ds) { st.gridMode = ds.v; render(); },
     repPreset: function (ds) { st.repFrom = ds.f; st.repTo = ds.t2; render(); },
     lang: async function (ds) { S.lang = ds.v; await saveSettings(); render(); },

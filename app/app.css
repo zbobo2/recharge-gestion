@@ -125,3 +125,7 @@ table.grid td:first-child, table.grid th:first-child { text-align: start; }
 table.grid tr.has td { background: #f0fbf9; }
 table.grid tr.tot td { font-weight: 800; border-top: 2px solid var(--line); background: #fafbfc; }
 table.grid tr.tot + tr.tot td { border-top: 1px solid var(--line); }
+
+.sd { border-bottom: 1px solid var(--line); padding: 8px 0; cursor: pointer; }
+.sd:last-child { border-bottom: 0; }
+table.sdt td { border-bottom: 0; padding: 3px 2px; }
