@@ -154,6 +154,35 @@
       profit: profitKnown ? r2(profit) : null, count: (sales || []).filter(active).length };
   }
 
+
+  /**
+   * Cards sold per denomination × operator (for the day dashboard).
+   * returns {denoms:[...], ops:[...], cell:{op:{denom:{qty, face, amount}}}, row:{denom:{qty, face, amount}}, col:{op:{qty, face, amount}}, total:{qty, face, amount}}
+   * amount = face × (1 − % of the sale), before the rounding of the sale total.
+   */
+  function denomGrid(sales, settings) {
+    var ops = (settings.operators || []).map(function (o) { return o.id; }), dset = {};
+    (settings.operators || []).forEach(function (o) { if (o.active !== false) (o.denoms || []).forEach(function (d) { dset[d] = 1; }); });
+    var cell = {}, row = {}, col = {}, total = { qty: 0, face: 0, amount: 0 };
+    function bump(o, q, f, a) { o.qty += q; o.face = r2(o.face + f); o.amount = r2(o.amount + a); }
+    (sales || []).forEach(function (s) {
+      if (!active(s)) return;
+      (s.lines || []).forEach(function (l) {
+        var q = num(l.qty) || 0, d = num(l.denom) || 0; if (q <= 0 || d <= 0) return;
+        var f = q * d, a = f * (1 - (num(s.pcts && s.pcts[l.op]) || 0) / 100);
+        if (ops.indexOf(l.op) < 0) ops.push(l.op);
+        dset[d] = 1;
+        cell[l.op] = cell[l.op] || {};
+        bump(cell[l.op][d] = cell[l.op][d] || { qty: 0, face: 0, amount: 0 }, q, f, a);
+        bump(row[d] = row[d] || { qty: 0, face: 0, amount: 0 }, q, f, a);
+        bump(col[l.op] = col[l.op] || { qty: 0, face: 0, amount: 0 }, q, f, a);
+        bump(total, q, f, a);
+      });
+    });
+    var denoms = Object.keys(dset).map(Number).sort(function (a, b) { return a - b; });
+    return { denoms: denoms, ops: ops, cell: cell, row: row, col: col, total: total };
+  }
+
   /** End of day. data = {sales, payments, expenses, days, clients}. */
   function daySummary(day, data, settings) {
     var sales = (data.sales || []).filter(function (s) { return s.day === day && active(s); });
@@ -192,6 +221,6 @@
 
   var api = { r2: r2, num: num, roundStep: roundStep, resolvePct: resolvePct, computeSale: computeSale,
     splitPayment: splitPayment, clientBalance: clientBalance, allBalances: allBalances, stockLevels: stockLevels,
-    saleProfit: saleProfit, buyPctOf: buyPctOf, aggregateSales: aggregateSales, daySummary: daySummary, dayKey: dayKey, normPhone: normPhone };
+    saleProfit: saleProfit, buyPctOf: buyPctOf, denomGrid: denomGrid, aggregateSales: aggregateSales, daySummary: daySummary, dayKey: dayKey, normPhone: normPhone };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Calc = api;
 })(this);

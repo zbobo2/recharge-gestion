@@ -1,7 +1,7 @@
 /* Recharge Gestion — UI. Business math lives in calc.js, storage in db.js. */
 (function () {
   'use strict';
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var D = DB.data;
   var S = null; // settings record
 
@@ -17,7 +17,7 @@
   /* ---------------- i18n ---------------- */
   var L = {
     app: ['Recharge Gestion', 'تسيير التعبئة'], vente: ['Vente', 'بيع'], clients: ['Clients', 'الكليان'], stock: ['Stock', 'الستوك'],
-    cloture: ['Clôture', 'إغلاق النهار'], plus: ['Plus', 'المزيد'], journal: ['Journal des ventes', 'سجل المبيعات'],
+    cloture: ['Journée', 'النهار'], plus: ['Plus', 'المزيد'], journal: ['Journal des ventes', 'سجل المبيعات'],
     rapports: ['Rapports', 'التقارير'], reglages: ['Réglages', 'الإعدادات'],
     chooseClient: ['Choisir un client', 'اختار الكليان'], walkIn: ['Client de passage', 'كليان عابر'], newClient: ['+ Nouveau client', '+ كليان جديد'],
     change: ['changer', 'بدّل'], calcMode: ['Calculatrice (sans enregistrer)', 'آلة حاسبة (بلا حفظ)'], clear: ['Vider', 'مسح'],
@@ -80,6 +80,19 @@
     receiptShare: ['Reçu', 'وصل'], walkInShort: ['Passage', 'عابر'], period: ['Période', 'المدة'], count: ['Nb', 'العدد'],
     restoreDone: ['Données restaurées', 'المعطيات ترجعو'], exportOk: ['Sauvegarde créée', 'النسخة تصاوبات'], expensesT: ['Dépenses', 'المصاريف'],
     lastBackup: ['Dernière sauvegarde : ', 'آخر نسخة: '], never: ['jamais', 'عمرك'], settingsSaved: ['Réglages enregistrés', 'الإعدادات تحفظات'],
+    cardsCap: ['Cartes', 'البطاقات'], profitShort: ['% achat manquant', 'نسبة الشرا ناقصة'],
+    cloudTitle: ['Sauvegarde Google (Sheet + Drive)', 'نسخة ف Google (Sheet + Drive)'],
+    cloudHelp: ['Chaque vente est envoyée automatiquement quand il y a internet. Si le téléphone est perdu : installer l\'appli et « Récupérer ».', 'كل بيعة كتطلع بوحدها ملي يكون الإنترنت. إلا ضاع التيليفون: نصب التطبيق و«استرجاع».'],
+    cloudConn: ['Connexion Google OK', 'الاتصال مع Google مزيان'], cloudKey: ['Clé secrète', 'الكلمة السرية'], cloudTest: ['Tester', 'جرّب'], cloudSend: ['Envoyer maintenant', 'صيفط دابا'],
+    cloudRestore: ['⬇ Récupérer depuis Google (nouveau téléphone)', '⬇ استرجاع من Google (تيليفون جديد)'], cloudLast: ['Dernier envoi : ', 'آخر إرسال: '],
+    cloudGuide: ['Guide d\'installation (une fois)', 'طريقة التوجيد (مرة وحدة)'], cloudOk: ['Sauvegardé sur Google', 'تحفظ ف Google'],
+    cloudFail: ['Échec de l\'envoi Google', 'ما تصيفطش لـ Google'], cloudBadUrl: ['URL ou clé manquante', 'URL ولا الكلمة ناقصين'],
+    offline: ['Pas d\'internet — envoi plus tard', 'ما كاينش الإنترنت — غادي يتصيفط من بعد'],
+    resetTitle: ['Effacer les données', 'مسح المعطيات'], resetHelp: ['Pour repartir à zéro après les essais. Une sauvegarde est faite avant.', 'باش تبدا من الصفر من بعد التجارب. كتدار نسخة قبل.'],
+    resetBtn: ['Effacer…', 'مسح…'], resetQ: ['Que faut-il effacer ?', 'شنو نمسحو؟'],
+    resetOps: ['Ventes, paiements, stock, dépenses (garder clients)', 'المبيعات، الخلاص، الستوك، المصاريف (نخليو الكليان)'],
+    resetAll: ['Tout, clients compris (garder réglages)', 'كلشي حتى الكليان (نخليو الإعدادات)'],
+    resetSure: ['Sûr ? Cette action efface les données de ce téléphone.', 'متأكد؟ هادشي كيمسح المعطيات من هاد التيليفون.'], resetDone: ['Données effacées', 'المعطيات تمسحو'],
     pinPrompt: ['Nouveau code (4 chiffres min.)', 'كود جديد (4 أرقام على الأقل)'], cashIn: ['Encaissé', 'مقبوض']
   };
   function t(k) { var v = L[k]; return v ? v[S && S.lang === 'ar' ? 1 : 0] : k; }
@@ -142,12 +155,15 @@
   function loadDraft() { try { var d = JSON.parse(localStorage.getItem('rg-draft')); if (d && d.qty) return d; } catch (e) {} return emptyDraft(); }
 
   /* ---------------- frame ---------------- */
-  var TABS = [['vente', '🧾'], ['clients', '👥'], ['stock', '📦'], ['cloture', '🔒'], ['plus', '☰']];
+  var TABS = [['vente', '🧾'], ['cloture', '📊'], ['clients', '👥'], ['stock', '📦'], ['plus', '☰']];
   function renderFrame() {
     document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
-    var needBackup = (D.sales.length || D.clients.length) && (!S.lastBackup || Date.now() - new Date(S.lastBackup).getTime() > 36 * 3600 * 1000);
+    var last = [S.lastBackup, S.lastCloud].filter(Boolean).sort().pop();
+    var needBackup = (D.sales.length || D.clients.length) && (!last || Date.now() - new Date(last).getTime() > 36 * 3600 * 1000);
+    var cb = cloudOn() ? '<button class="warn right" style="background:' + (S.cloudErr ? '#ffb300' : cloud.dirty ? '#cfd8dc' : '#b9f6ca') + '" data-a="goCloud">☁ ' +
+      (S.cloudErr ? '⚠' : cloud.dirty ? '…' : '✔ ' + (S.lastCloud ? hm(S.lastCloud) : '')) + '</button>' : '';
     $('#top').innerHTML = '<div class="title">' + t('app') + '</div><div class="date">' + dmy(today()) + '</div>' +
-      (needBackup ? '<button class="warn right" data-a="goBackup">' + t('backupWarn') + '</button>' : '');
+      (cb || (needBackup ? '<button class="warn right" data-a="goBackup">' + t('backupWarn') + '</button>' : ''));
     var cur = st.tab === 'client' ? 'clients' : (['journal', 'rapports', 'reglages'].indexOf(st.tab) >= 0 ? 'plus' : st.tab);
     $('#nav').innerHTML = TABS.map(function (x) {
       return '<button class="' + (cur === x[0] ? 'on' : '') + '" data-a="tab" data-t="' + x[0] + '"><span class="ic">' + x[1] + '</span>' + t(x[0]) + '</button>';
@@ -544,12 +560,40 @@
   function fillAdjDen() { var o = op($('#adjOp').value); $('#adjDen').innerHTML = opDenoms(o).map(function (d) { return '<option value="' + d + '">' + fmt(d) + ' DH</option>'; }).join(''); }
 
   /* ================= CLÔTURE ================= */
+  function gridHtml(sales) {
+    var g = Calc.denomGrid(sales, S), ops = g.ops.filter(function (k) { return op(k).active || g.col[k]; });
+    var money = st.gridMode === 'dh';
+    function cellv(x) { return x && x.qty ? (money ? fmt(x.amount) : fmt(x.qty)) : '<span class="muted">–</span>'; }
+    var h = '<div class="chips"><button class="chip ' + (money ? '' : 'on') + '" data-a="gridMode" data-v="qty">' + t('cardsCap') + '</button>' +
+      '<button class="chip ' + (money ? 'on' : '') + '" data-a="gridMode" data-v="dh">DH</button></div>';
+    h += '<table class="t grid"><tr><th>' + t('denom') + '</th>' + ops.map(function (k) { return '<th style="color:' + op(k).color + '">' + esc(op(k).name) + '</th>'; }).join('') + '<th>Total</th></tr>';
+    g.denoms.forEach(function (d) {
+      h += '<tr class="' + (g.row[d] ? 'has' : '') + '"><td><b>' + fmt(d) + '</b></td>' + ops.map(function (k) { return '<td>' + cellv(g.cell[k] && g.cell[k][d]) + '</td>'; }).join('') + '<td><b>' + cellv(g.row[d]) + '</b></td></tr>';
+    });
+    h += '<tr class="tot"><td>' + t('cardsCap') + '</td>' + ops.map(function (k) { return '<td>' + fmt(g.col[k] ? g.col[k].qty : 0) + '</td>'; }).join('') + '<td>' + fmt(g.total.qty) + '</td></tr>';
+    h += '<tr class="tot"><td>' + t('face') + '</td>' + ops.map(function (k) { return '<td>' + fmt(g.col[k] ? g.col[k].face : 0) + '</td>'; }).join('') + '<td>' + fmt(g.total.face) + '</td></tr>';
+    h += '<tr class="tot"><td>' + t('amount') + '</td>' + ops.map(function (k) { return '<td>' + fmt(g.col[k] ? g.col[k].amount : 0) + '</td>'; }).join('') + '<td>' + fmt(g.total.amount) + '</td></tr></table>';
+    return h;
+  }
+  function kpiHtml(items) {
+    return '<div class="kpis">' + items.map(function (x) {
+      return '<div class="kpi"><div class="kl">' + x[0] + '</div><div class="kn ' + (x[2] || '') + '">' + x[1] + '</div>' + (x[3] ? '<div class="ks">' + x[3] + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
   function renderCloture() {
     var day = st.closeDay || today(), rec = dayRec(day) || { day: day }, closed = !!rec.closed;
     var s = Calc.daySummary(day, D, S), dis = closed ? 'disabled' : '';
     var prev = D.days.filter(function (x) { return x.day < day && x.closed && x.countedCash != null; }).sort(function (a, b) { return b.day.localeCompare(a.day); })[0];
-    var h = '<h2>' + t('cloture') + '</h2><input type="date" data-c="closeDay" value="' + day + '">';
-    h += '<p class="small ' + (closed ? 'amber' : 'green') + '">' + (closed ? t('closedAt') + ' ' + dm(rec.closedAt) : t('open_')) + '</p>';
+    var daySales = D.sales.filter(function (x) { return x.day === day; });
+    var h = '<div class="row nowrap"><h2 class="grow">' + t('cloture') + '</h2><input type="date" data-c="closeDay" value="' + day + '" style="width:auto"></div>';
+    h += '<p class="small ' + (closed ? 'amber' : 'green') + '">' + (closed ? '🔒 ' + t('closedAt') + ' ' + dm(rec.closedAt) : t('open_')) + '</p>';
+    h += kpiHtml([
+      [t('sales'), dh(s.sales.total), '', s.salesCount + ' · ' + Calc.denomGrid(daySales, S).total.qty + ' ' + t('cards')],
+      [t('cashIn'), dh(s.cashFromSales + s.debtsCollected), 'green', t('debtsCollected').replace('+ ', '') + ' ' + fmt(s.debtsCollected)],
+      [t('newCredit'), dh(s.newCredit), s.newCredit ? 'red' : '', t('totalDebt') + ' ' + fmt(s.totalDebt)],
+      [t('netProfit').split(' (')[0], s.netProfit === null ? '—' : dh(s.netProfit), 'green', s.profit === null ? t('profitShort') : t('expensesT') + ' ' + fmt(s.expensesTotal)]
+    ]);
+    h += '<div class="card"><h3>🧾 ' + t('denomsSold') + '</h3>' + gridHtml(daySales) + '</div>';
     // 1. cash
     h += '<div class="card"><h3>💵 ' + t('cash') + '</h3><label class="f">' + t('openingCash') + '</label><input data-c="openingCash" inputmode="decimal" ' + dis + ' value="' + (rec.openingCash != null ? rec.openingCash : '') + '">' +
       (prev && rec.openingCash == null && !closed ? '<div class="small muted">' + t('yesterdayCounted') + dh(prev.countedCash) + ' <button class="btn sm" data-a="useLastCount" data-v="' + prev.countedCash + '">' + t('use') + '</button></div>' : '') +
@@ -563,17 +607,6 @@
     h += '<div class="kv total"><span>' + t('expected') + '</span><span>' + dh(s.expected) + '</span></div>' +
       '<label class="f">' + t('counted') + '</label><input data-c="countedCash" inputmode="decimal" ' + dis + ' value="' + (rec.countedCash != null ? rec.countedCash : '') + '">' +
       (s.gap !== null ? '<div class="kv total"><span>' + t('gap') + '</span><span class="' + (Math.abs(s.gap) < 0.01 ? 'green' : 'red') + '">' + (s.gap > 0 ? '+' : '') + dh(s.gap) + '</span></div>' : '') + '</div>';
-    // 2. sales per operator
-    h += '<div class="card"><h3>🧾 ' + t('salesByOp') + ' (' + s.salesCount + ')</h3><table class="t"><tr><th></th><th>' + t('cards') + '</th><th>' + t('face') + '</th><th>' + t('cashIn') + '</th><th>' + t('profit') + '</th></tr>';
-    Object.keys(s.sales.perOp).forEach(function (k) {
-      var x = s.sales.perOp[k]; if (!x.cards) return;
-      h += '<tr><td><span class="dot" style="background:' + op(k).color + '"></span> ' + esc(op(k).name) + '</td><td>' + x.cards + '</td><td>' + fmt(x.face) + '</td><td>' + fmt(x.amount) + '</td><td>' + (x.profit === null ? '—' : fmt(x.profit)) + '</td></tr>';
-    });
-    h += '<tr><td><b>Total</b></td><td></td><td><b>' + fmt(s.sales.face) + '</b></td><td><b>' + fmt(s.sales.total) + '</b></td><td><b>' + (s.profit === null ? '—' : fmt(s.profit)) + '</b></td></tr></table>';
-    h += '<div class="small muted" style="margin-top:6px">' + t('denomsSold') + ' : ' + Object.keys(s.sales.perOp).map(function (k) {
-      var dd = s.sales.perOp[k].denoms, ks = Object.keys(dd).filter(function (d) { return dd[d] > 0; }).sort(function (a, b) { return a - b; });
-      return ks.length ? op(k).name + ' ' + ks.map(function (d) { return d + '×' + dd[d]; }).join(', ') : '';
-    }).filter(Boolean).join(' · ') + '</div></div>';
     // 3. credit
     var bals = Calc.allBalances(D), top = D.clients.filter(function (c) { return bals[c.id] > 0; }).sort(function (a, b) { return bals[b.id] - bals[a.id]; }).slice(0, 5);
     h += '<div class="card"><h3>📒 ' + t('credit') + '</h3><div class="kv"><span>' + t('newCredit') + '</span><span class="red">' + dh(s.newCredit) + '</span></div>' +
@@ -582,9 +615,6 @@
       (top.length ? '<div class="small muted" style="margin-top:6px">' + t('topDebtors') + '</div>' + top.map(function (c) {
         return '<div class="kv small" data-a="openClient" data-id="' + c.id + '"><span>' + esc(c.name) + '</span><span class="red">' + dh(bals[c.id]) + '</span></div>';
       }).join('') : '') + '</div>';
-    // 4. profit
-    h += '<div class="card"><h3>📈 ' + t('profit') + '</h3>' + (s.profit === null ? '<p class="small amber">' + t('profitMissing') + '</p>' :
-      '<div class="kv"><span>' + t('grossProfit') + '</span><span>' + dh(s.profit) + '</span></div><div class="kv total"><span>' + t('netProfit') + '</span><span class="green">' + dh(s.netProfit) + '</span></div>') + '</div>';
     // 5. stock
     var stock = Calc.stockLevels(D.moves, D.sales), low = [], known = {};
     D.moves.forEach(function (m) { known[m.op + '|' + m.denom] = 1; });
@@ -648,6 +678,7 @@
       '<div class="kv"><span>' + t('newCredit') + '</span><span class="red">' + dh(agg.credit) + '</span></div><div class="kv"><span>' + t('debtsCollected').replace('+ ', '') + '</span><span class="green">' + dh(payT) + '</span></div>' +
       '<div class="kv"><span>' + t('expensesT') + '</span><span>' + dh(expT) + '</span></div>' +
       (agg.profit === null ? '<p class="small amber">' + t('profitMissing') + '</p>' : '<div class="kv total"><span>' + t('netProfit') + '</span><span class="green">' + dh(agg.profit - expT) + '</span></div>') + '</div>';
+    h += '<div class="card"><h3>🧾 ' + t('denomsSold') + '</h3>' + gridHtml(sales) + '</div>';
     h += '<div class="card"><h3>' + t('salesByOp') + '</h3><table class="t"><tr><th></th><th>' + t('cards') + '</th><th>' + t('face') + '</th><th>' + t('cashIn') + '</th><th>' + t('profit') + '</th></tr>' +
       Object.keys(agg.perOp).filter(function (k) { return agg.perOp[k].cards; }).map(function (k) {
         var x = agg.perOp[k];
@@ -693,6 +724,15 @@
       '<button class="btn block" style="margin-top:8px" data-a="exportCsv">' + t('exportCsv') + '</button>' +
       '<label class="btn block" style="margin-top:8px;text-align:center">' + t('restore') + '<input type="file" accept="application/json,.json" data-c="restoreFile" style="display:none"></label>' +
       '<p class="small muted" id="persistInfo"></p></div>';
+    h += '<div class="card" id="cloudCard"><h3>☁ ' + t('cloudTitle') + '</h3><p class="small muted">' + t('cloudHelp') + '</p>' +
+      '<label class="f">URL (…/exec)</label><input id="cloudUrl" value="' + esc(S.cloudUrl || '') + '" placeholder="https://script.google.com/macros/s/…/exec">' +
+      '<label class="f">' + t('cloudKey') + '</label><input id="cloudKey" type="password" value="' + esc(S.cloudKey || '') + '">' +
+      '<div class="row" style="margin-top:8px"><button class="btn grow" data-a="cloudTest">' + t('cloudTest') + '</button><button class="btn primary grow" data-a="cloudSend">' + t('cloudSend') + '</button></div>' +
+      '<button class="btn block" style="margin-top:8px" data-a="cloudRestore">' + t('cloudRestore') + '</button>' +
+      '<p class="small ' + (S.cloudErr ? 'red' : 'muted') + '">' + (S.cloudErr ? '⚠ ' + esc(S.cloudErr) : t('cloudLast') + (S.lastCloud ? dm(S.lastCloud) : t('never'))) + '</p>' +
+      '<a class="small" href="https://github.com/zbobo2/recharge-gestion/blob/main/google/SETUP.md" target="_blank">' + t('cloudGuide') + '</a></div>';
+    h += '<div class="card" style="border:1px solid #f1c4c4"><h3 class="red">🗑 ' + t('resetTitle') + '</h3><p class="small muted">' + t('resetHelp') + '</p>' +
+      '<button class="btn danger block" data-a="resetData">' + t('resetBtn') + '</button></div>';
     h += '<p class="small muted center">' + t('version') + ' ' + VERSION + '</p>';
     setTimeout(function () {
       if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(function (p) { var el = $('#persistInfo'); if (el) el.textContent = p ? t('persistOn') : t('persistOff'); });
@@ -701,6 +741,68 @@
   }
 
   /* backups */
+  /* ---------- Google backup ---------- */
+  var cloud = { timer: null, busy: false, dirty: localStorage.getItem('rg-dirty') === '1' };
+  function cloudOn() { return !!(S && S.cloudUrl && S.cloudKey); }
+  function markDirty() { cloud.dirty = true; try { localStorage.setItem('rg-dirty', '1'); } catch (e) {} scheduleCloud(45000); renderFrame(); }
+  function scheduleCloud(ms) { if (!cloudOn()) return; clearTimeout(cloud.timer); cloud.timer = setTimeout(function () { cloudPush(false); }, ms); }
+  async function cloudCall(payload, url, key) {
+    var r = await fetch(url || S.cloudUrl, { method: 'POST', body: JSON.stringify(Object.assign({ key: key || S.cloudKey }, payload)) });
+    var j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'erreur');
+    return j;
+  }
+  async function cloudPush(manual, tag) {
+    if (!cloudOn()) return false;
+    if (cloud.busy) { if (!tag) return false; while (cloud.busy) await new Promise(function (r) { setTimeout(r, 300); }); }
+    if (!navigator.onLine) { if (manual) toast(t('offline')); scheduleCloud(5 * 60000); return false; }
+    cloud.busy = true; renderFrame();
+    try {
+      await cloudCall({ action: 'backup', tag: tag || '', data: DB.dump(), tables: sheetTables() });
+      cloud.dirty = false; try { localStorage.removeItem('rg-dirty'); } catch (e) {}
+      S.lastCloud = nowIso(); S.cloudErr = ''; await saveSettings();
+      if (manual) toast(t('cloudOk'));
+      return true;
+    } catch (e) {
+      S.cloudErr = String(e.message || e); await saveSettings(); scheduleCloud(5 * 60000);
+      if (manual) toast(t('cloudFail'));
+      return false;
+    } finally { cloud.busy = false; renderFrame(); if (st.tab === 'reglages' && manual) render(); }
+  }
+  /** Readable tabs for the Google Sheet (rewritten at every sync). */
+  function sheetTables() {
+    var bals = Calc.allBalances(D), stock = Calc.stockLevels(D.moves, D.sales);
+    var ventes = [['Date', 'Heure', 'Client', 'Opérateur', 'Carte', 'Qté', 'Facial', 'Remise %', 'Montant ligne', 'Total vente', 'Payé', 'Crédit', 'Statut', 'Note', 'ID vente']];
+    D.sales.slice().sort(function (a, b) { return a.date.localeCompare(b.date); }).forEach(function (s) {
+      s.lines.filter(function (l) { return l.qty > 0; }).forEach(function (l) {
+        var pct = s.pcts[l.op] || 0;
+        ventes.push([s.day, hm(s.date), s.clientName || t('walkIn'), op(l.op).name, l.denom, l.qty, l.qty * l.denom, pct, Calc.r2(l.qty * l.denom * (1 - pct / 100)), s.total, s.paid, s.credit, s.status, s.note || '', s.id]);
+      });
+    });
+    var pays = [['Date', 'Heure', 'Client', 'Montant', 'Note', 'Statut', 'Avec vente']];
+    D.payments.slice().sort(function (a, b) { return a.date.localeCompare(b.date); }).forEach(function (p) {
+      var c = client(p.clientId); pays.push([p.day, hm(p.date), c ? c.name : '', p.amount, p.note || '', p.cancelled ? 'annulé' : 'ok', p.saleId ? 'oui' : '']);
+    });
+    var cl = [['Nom', 'Téléphone', 'Magasin', 'Quartier'].concat(S.operators.map(function (o) { return '% ' + o.name; })).concat(['Solde dû', 'Limite crédit', 'Dernière visite', 'Archivé', 'Note'])];
+    D.clients.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (c) {
+      cl.push([c.name, c.phone || '', c.shop || '', c.area || ''].concat(S.operators.map(function (o) { return c.pct && c.pct[o.id] != null ? c.pct[o.id] : ''; }))
+        .concat([bals[c.id] || 0, c.creditLimit || '', c.lastVisit ? c.lastVisit.slice(0, 10) : '', c.archived ? 'oui' : '', c.note || '']));
+    });
+    var stk = [['Opérateur', 'Carte', 'Quantité', 'Valeur faciale']];
+    Object.keys(stock).sort().forEach(function (k) { var p = k.split('|'); stk.push([op(p[0]).name, +p[1], stock[k], stock[k] * +p[1]]); });
+    var days = {};
+    D.sales.forEach(function (s) { days[s.day] = 1; }); D.days.forEach(function (d) { days[d.day] = 1; });
+    var jr = [['Date', 'Fond de caisse', 'Ventes', 'Ventes encaissées', 'Dettes encaissées', 'Dépenses', 'Caisse attendue', 'Caisse comptée', 'Écart', 'Nouveau crédit', 'Bénéfice net', 'Clôturée']];
+    var cpj = [['Date', 'Opérateur', 'Carte', 'Qté', 'Facial', 'Montant']];
+    Object.keys(days).sort().forEach(function (d) {
+      var x = Calc.daySummary(d, D, S), r = dayRec(d) || {};
+      jr.push([d, x.opening, x.sales.total, x.cashFromSales, x.debtsCollected, x.expensesTotal, x.expected, x.counted == null ? '' : x.counted, x.gap == null ? '' : x.gap, x.newCredit, x.netProfit == null ? '' : x.netProfit, r.closed ? 'oui' : '']);
+      var g = Calc.denomGrid(D.sales.filter(function (s) { return s.day === d; }), S);
+      g.ops.forEach(function (k) { g.denoms.forEach(function (dn) { var c = g.cell[k] && g.cell[k][dn]; if (c && c.qty) cpj.push([d, op(k).name, dn, c.qty, c.face, c.amount]); }); });
+    });
+    return { 'Ventes': ventes, 'Paiements': pays, 'Clients': cl, 'Stock': stk, 'Journées': jr, 'Cartes par jour': cpj };
+  }
+
   function backupBlob() { return new Blob([JSON.stringify(DB.dump())], { type: 'application/json' }); }
   function backupName() { return 'recharge-sauvegarde-' + today() + '-' + hm(nowIso()).replace(':', '') + '.json'; }
   function download(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
@@ -830,7 +932,8 @@
       var s = Calc.daySummary(day, D, S);
       await DB.put('days', Object.assign({ day: day }, rec, { closed: true, closedAt: nowIso(), summary: s }));
       render();
-      try { download(backupBlob(), backupName()); await markBackup(); } catch (e) {}
+      if (cloudOn()) cloudPush(true);
+      else { try { download(backupBlob(), backupName()); await markBackup(); } catch (e) {} }
       shareText(summaryText(day));
     },
     shareSummary: function () { shareText(summaryText(st.closeDay || today())); },
@@ -839,6 +942,44 @@
       if (await confirmQ(t('reopenQ'))) { await DB.put('days', Object.assign({}, dayRec(day), { closed: false, reopenedAt: nowIso() })); render(); }
     },
     // rapports / réglages
+    goCloud: function () { st.tab = 'reglages'; render(); setTimeout(function () { var c = $('#cloudCard'); if (c) c.scrollIntoView(); }, 0); },
+    cloudTest: async function () {
+      var url = $('#cloudUrl').value.trim(), key = $('#cloudKey').value.trim();
+      if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) return toast(t('cloudBadUrl'));
+      try { await cloudCall({ action: 'ping' }, url, key); S.cloudUrl = url; S.cloudKey = key; S.cloudErr = ''; await saveSettings(); toast('✔ ' + t('cloudConn')); render(); }
+      catch (e) { toast(t('cloudFail') + ' : ' + (e.message || e)); }
+    },
+    cloudSend: async function () {
+      var url = $('#cloudUrl').value.trim(), key = $('#cloudKey').value.trim();
+      if (url !== S.cloudUrl || key !== S.cloudKey) { S.cloudUrl = url; S.cloudKey = key; await saveSettings(); }
+      if (!cloudOn()) return toast(t('cloudBadUrl'));
+      await cloudPush(true);
+    },
+    cloudRestore: async function () {
+      if (!cloudOn()) return toast(t('cloudBadUrl'));
+      try {
+        var j = await cloudCall({ action: 'latest' });
+        if (!j.data) return toast(t('noData'));
+        if (!(await confirmQ(t('restoreQ') + ' (' + j.file + ')'))) return;
+        var keep = { cloudUrl: S.cloudUrl, cloudKey: S.cloudKey };
+        await DB.restore(j.data);
+        S = D.meta.filter(function (m) { return m.id === 'settings'; })[0] || JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+        Object.assign(S, keep, { cloudErr: '' }); S.lowStock = S.lowStock || {}; await saveSettings();
+        st.draft = emptyDraft(); saveDraft(); toast(t('restoreDone')); render();
+      } catch (e) { toast(t('cloudFail') + ' : ' + (e.message || e)); }
+    },
+    resetData: async function () {
+      var v = await ask(t('resetQ'), [{ label: t('resetOps'), value: 'ops', cls: 'danger' }, { label: t('resetAll'), value: 'all', cls: 'danger' }, { label: t('cancel'), value: null }]);
+      if (!v) return;
+      if (!(await confirmQ(t('resetSure')))) return;
+      download(backupBlob(), backupName().replace('.json', '-avant-effacement.json'));
+      if (cloudOn()) await cloudPush(false, 'avant-effacement');
+      var list = ['sales', 'payments', 'moves', 'expenses', 'days'];
+      if (v === 'all') list.push('clients');
+      await DB.clearStores(list);
+      st.draft = emptyDraft(); saveDraft(); st.tab = 'vente'; toast(t('resetDone')); render();
+    },
+    gridMode: function (ds) { st.gridMode = ds.v; render(); },
     repPreset: function (ds) { st.repFrom = ds.f; st.repTo = ds.t2; render(); },
     lang: async function (ds) { S.lang = ds.v; await saveSettings(); render(); },
     saveSettings: async function () {
@@ -945,6 +1086,9 @@
     if (S.pinHash) await lockScreen();
     render();
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+    DB.onChange = function (stores) { if (stores.length === 1 && stores[0] === 'meta') return; markDirty(); };
+    window.addEventListener('online', function () { if (cloud.dirty) scheduleCloud(3000); });
+    if (cloud.dirty) scheduleCloud(5000);
     if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
   }
   start();

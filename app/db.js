@@ -46,7 +46,7 @@ var DB = (function () {
       var stores = pairs.map(function (p) { return p[0]; }).filter(function (s, i, a) { return a.indexOf(s) === i; });
       var tx = db.transaction(stores, 'readwrite');
       pairs.forEach(function (p) { tx.objectStore(p[0]).put(JSON.parse(JSON.stringify(p[1]))); });
-      tx.oncomplete = function () { pairs.forEach(function (p) { memPut(p[0], p[1]); }); res(); };
+      tx.oncomplete = function () { pairs.forEach(function (p) { memPut(p[0], p[1]); }); res(); if (api.onChange) api.onChange(stores); };
       tx.onerror = function () { rej(tx.error); };
       tx.onabort = function () { rej(tx.error || new Error('aborted')); };
     });
@@ -70,12 +70,23 @@ var DB = (function () {
         st.clear();
         (backup[s] || []).forEach(function (r) { st.put(r); });
       });
-      tx.oncomplete = function () { STORES.forEach(function (s) { data[s] = (backup[s] || []).slice(); }); res(); };
+      tx.oncomplete = function () { STORES.forEach(function (s) { data[s].length = 0; (backup[s] || []).forEach(function (r) { data[s].push(r); }); }); res(); };
+      tx.onerror = function () { rej(tx.error); };
+    });
+  }
+
+  /** Empty some stores (used by Reset only, after a backup and the user's confirmation). */
+  function clearStores(list) {
+    return new Promise(function (res, rej) {
+      var tx = db.transaction(list, 'readwrite');
+      list.forEach(function (s) { tx.objectStore(s).clear(); });
+      tx.oncomplete = function () { list.forEach(function (s) { data[s].length = 0; }); res(); if (api.onChange) api.onChange(list); };
       tx.onerror = function () { rej(tx.error); };
     });
   }
 
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
-  return { load: load, put: put, putMany: putMany, dump: dump, restore: restore, uid: uid, data: data };
+  var api = { load: load, put: put, putMany: putMany, dump: dump, restore: restore, clearStores: clearStores, uid: uid, data: data, onChange: null };
+  return api;
 })();

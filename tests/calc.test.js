@@ -116,6 +116,18 @@ t('aggregateSales: rounding difference stays in operator amounts', () => {
   assert.strictEqual(a.perOp.inwi.profit, a.profit);
 });
 
+t('denomGrid: qty per card and operator, cancelled ignored', () => {
+  const g = C.denomGrid(data.sales.filter(s => s.day === '2026-12-03'), settings);
+  assert.strictEqual(g.cell.iam[100].qty, 10);
+  assert.strictEqual(g.cell.iam[100].amount, 930);
+  assert.strictEqual(g.cell.inwi[20].qty, 5);
+  assert.strictEqual(g.row[100].qty, 10);
+  assert.strictEqual(g.col.inwi.face, 100);
+  assert.strictEqual(g.total.qty, 15);
+  assert.strictEqual(g.total.amount, 1023.5);
+  assert.ok(g.denoms.indexOf(100) >= 0 && g.denoms.indexOf(20) >= 0);
+});
+
 t('dayKey local and normPhone', () => {
   assert.strictEqual(C.dayKey(new Date(2026, 0, 1, 0, 5)), '2026-01-01');
   assert.strictEqual(C.normPhone('+212 6 12-34-56-78'), '612345678');

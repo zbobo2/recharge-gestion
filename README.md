@@ -19,6 +19,12 @@ Change files, bump `CACHE` in `app/sw.js` and `VERSION` in `app/app.js`, upload 
 Clôture downloads a JSON backup every day. Réglages → Restaurer to load one (replaces all data). Tell the friend
 to send the file to himself on WhatsApp/Drive: a lost phone without a backup = lost data.
 
+## Google backup (Sheet + Drive)
+`google/Code.gs` + `google/SETUP.md`: an Apps Script web app in the seller's own Google account. The app sends
+everything ~45 s after each change when online (and at Clôture); the script keeps one JSON per day in Drive and
+rewrites readable tabs (Ventes, Paiements, Clients, Stock, Journées, Cartes par jour). New phone: Réglages →
+"Récupérer depuis Google". The secret key lives in Script Properties and in the phone, never in this repo.
+
 ## Percent rules
 Default per operator (Réglages) < client % (client card) < change during the sale. The % used is saved in each sale.
 Client pays face × (1 − %). Profit = paid − face × (1 − buy %) where buy % = supplier rate (Réglages).
