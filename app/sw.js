@@ -1,5 +1,5 @@
 /* Offline cache. Bump CACHE when files change so phones get the new version. */
-var CACHE = 'recharge-v1.2.0';
+var CACHE = 'recharge-v1.2.1';
 var FILES = ['./', './index.html', './tokens.css', './app.css', './calc.js', './db.js', './app.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {

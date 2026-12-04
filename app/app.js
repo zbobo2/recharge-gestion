@@ -1,7 +1,7 @@
 /* Recharge Gestion — UI. Business math lives in calc.js, storage in db.js. */
 (function () {
   'use strict';
-  var VERSION = '1.2.0';
+  var VERSION = '1.2.1';
   var D = DB.data;
   var S = null; // settings record
 
