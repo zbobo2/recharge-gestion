@@ -22,9 +22,9 @@
     chooseClient: ['Choisir un client', 'اختار الكليان'], walkIn: ['Client de passage', 'كليان عابر'], newClient: ['+ Nouveau client', '+ كليان جديد'],
     change: ['changer', 'بدّل'], calcMode: ['Calculatrice (sans enregistrer)', 'آلة حاسبة (بلا حفظ)'], clear: ['Vider', 'مسح'],
     discount: ['Remise', 'النسبة'], src_default: ['défaut', 'افتراضي'], src_client: ['client', 'خاص بالكليان'], src_sale: ['modifié', 'مبدّل'],
-    saveForClient: ['💾 Garder pour ce client', '💾 حفظها لهاد الكليان'], reset: ['↺ Rétablir', '↺ رجوع'], stockShort: ['stock', 'ستوك'],
+    saveForClient: ['Garder pour ce client', 'حفظها لهاد الكليان'], reset: ['Rétablir', 'رجوع'], stockShort: ['stock', 'ستوك'],
     face: ['Valeur faciale', 'القيمة'], toPay: ['À PAYER', 'خاص يخلص'], oldDebt: ['Ancienne dette', 'الدين القديم'],
-    received: ['Montant reçu (DH)', 'المبلغ المقبوض (درهم)'], payAll: ['✔ Tout payé', '✔ خلّص كلشي'], payNone: ['Tout en crédit', 'كلشي كريدي'],
+    received: ['Montant reçu (DH)', 'المبلغ المقبوض (درهم)'], payAll: ['Tout payé', 'خلّص كلشي'], payNone: ['Tout en crédit', 'كلشي كريدي'],
     applyDebt: ['Le surplus paie l\'ancienne dette', 'الزايد يخلص الدين القديم'], paid: ['Payé', 'مخلّص'], credit: ['Crédit', 'كريدي'],
     debtPaid: ['Dette réglée', 'دين تخلّص'], change_: ['Monnaie à rendre', 'الصرف'], newBalance: ['Nouveau solde client', 'الباقي على الكليان'],
     note: ['Note', 'ملاحظة'], save: ['Enregistrer', 'حفظ'], cancel: ['Annuler', 'إلغاء'], close: ['Fermer', 'سدّ'],
@@ -32,7 +32,7 @@
     dayClosed: ['Journée clôturée. Rouvrez-la dans Clôture.', 'النهار مسدود. حلّو من إغلاق النهار.'],
     lowStockConfirm: ['Stock insuffisant pour : ', 'الستوك ما كافيش ف: '], continue_: ['Continuer ?', 'نكمل؟'],
     creditLimitConfirm: ['Le client dépasse sa limite de crédit', 'الكليان فات الحد ديال الكريدي'],
-    noAmount: ['Aucun montant reçu. Le client a payé ?', 'ما دخلتي حتى مبلغ. الكليان خلّص؟'], saved: ['Enregistré ✔', 'تسجّل ✔'],
+    noAmount: ['Aucun montant reçu. Le client a payé ?', 'ما دخلتي حتى مبلغ. الكليان خلّص؟'], saved: ['Enregistré', 'تسجّل'],
     shareReceipt: ['Partager le reçu (WhatsApp)', 'صيفط الوصل (واتساب)'], newSale: ['Nouvelle vente', 'بيعة جديدة'],
     search: ['Rechercher nom / téléphone', 'قلب بالاسم ولا التيليفون'], sortName: ['Nom', 'الاسم'], sortDebt: ['Dette', 'الدين'],
     sortVisit: ['Dernière visite', 'آخر زيارة'], showArchived: ['Afficher archivés', 'بيّن المؤرشفين'], totalDebt: ['Dette totale clients', 'مجموع ديون الكليان'],
@@ -40,7 +40,7 @@
     pctPerOp: ['Remise par opérateur (vide = défaut)', 'النسبة لكل مشغل (خاوي = الافتراضي)'], creditLimit: ['Limite de crédit (DH, optionnel)', 'حد الكريدي (اختياري)'],
     openingDebt: ['Dette de départ (avant l\'appli)', 'دين قديم (قبل التطبيق)'], archived: ['Archivé (caché de la liste)', 'مؤرشف (مخبّي)'],
     nameRequired: ['Nom obligatoire', 'الاسم ضروري'], dupPhone: ['Ce téléphone existe déjà pour : ', 'هاد التيليفون كاين عند: '],
-    call: ['📞 Appeler', '📞 عيّط'], edit: ['✏️ Modifier', '✏️ بدّل'], collect: ['💵 Encaisser', '💵 تخلّص'], statement: ['📄 Relevé', '📄 كشف الحساب'],
+    call: ['Appeler', 'عيّط'], edit: ['Modifier', 'بدّل'], collect: ['Encaisser', 'تخلّص'], statement: ['Relevé', 'كشف الحساب'],
     balance: ['Solde dû', 'الباقي عليه'], today: ['Aujourd\'hui', 'اليوم'], d7: ['7 jours', '7 أيام'], d30: ['30 jours', '30 يوم'], all: ['Tout', 'كلشي'],
     sales: ['Ventes', 'المبيعات'], cards: ['cartes', 'بطاقة'], payment: ['Paiement', 'خلاص'], cancelled: ['annulé', 'ملغي'],
     receipt: ['Reçu', 'وصل'], amount: ['Montant', 'المبلغ'],
@@ -58,23 +58,23 @@
     topDebtors: ['Plus grosses dettes', 'أكبر الديون'], profit: ['Bénéfice', 'الربح'], grossProfit: ['Bénéfice brut', 'الربح الخام'],
     netProfit: ['Bénéfice net (− dépenses)', 'الربح الصافي (− المصاريف)'],
     profitMissing: ['Ajoutez le % d\'achat dans Réglages pour voir le bénéfice', 'زيد نسبة الشرا ف الإعدادات باش يبان الربح'],
-    stockLeft: ['Stock restant', 'الستوك الباقي'], toBuy: ['À racheter', 'خاص تشري'], closeDayBtn: ['🔒 Clôturer la journée', '🔒 سدّ النهار'],
+    stockLeft: ['Stock restant', 'الستوك الباقي'], toBuy: ['À racheter', 'خاص تشري'], closeDayBtn: ['Clôturer la journée', 'سدّ النهار'],
     closeNoCount: ['Caisse comptée vide. Clôturer quand même ?', 'ما دخلتيش الكاش اللي حسبتي. نسدّ النهار؟'],
     reopen: ['Rouvrir la journée', 'حلّ النهار'], reopenQ: ['Rouvrir cette journée ?', 'نحلّو هاد النهار؟'],
-    shareSummary: ['Partager le résumé', 'صيفط الملخص'], backup: ['Sauvegarde', 'نسخة احتياطية'], download: ['⬇ Télécharger', '⬇ تحميل'],
+    shareSummary: ['Partager le résumé', 'صيفط الملخص'], backup: ['Sauvegarde', 'نسخة احتياطية'], download: ['Télécharger', 'تحميل'],
     share: ['Partager', 'صيفط'], restore: ['Restaurer une sauvegarde', 'استرجاع نسخة'],
     restoreQ: ['Remplacer TOUTES les données par cette sauvegarde ?', 'نبدّل كاع المعطيات بهاد النسخة؟'], exportCsv: ['Export CSV (ventes)', 'تصدير CSV (المبيعات)'],
     language: ['Langue', 'اللغة'], operators: ['Opérateurs', 'المشغلين'], defaultPct: ['% client par défaut', 'النسبة الافتراضية'],
     buyPct: ['% d\'achat (fournisseur)', 'نسبة الشرا (الفورنيسور)'], denoms: ['Cartes (DH, séparées par virgule)', 'البطاقات (درهم، بفاصلة)'],
     active_: ['Actif', 'مفعّل'], rounding: ['Arrondi du total', 'تقريب المجموع'], noRounding: ['Aucun', 'بلا'], pin: ['Code PIN à l\'ouverture', 'كود عند الفتح'],
     setPin: ['Définir', 'حدّد'], removePin: ['Supprimer', 'حيّد'], wrongPin: ['Code incorrect', 'الكود غالط'],
-    yes: ['Oui', 'إيه'], no: ['Non', 'لا'], ok: ['OK', 'واخا'], backupWarn: ['⚠ Sauvegarde', '⚠ نسخة'], from: ['Du', 'من'], to: ['Au', 'حتى'],
+    yes: ['Oui', 'إيه'], no: ['Non', 'لا'], ok: ['OK', 'واخا'], backupWarn: ['Sauvegarde', 'نسخة'], from: ['Du', 'من'], to: ['Au', 'حتى'],
     thisMonth: ['Ce mois', 'هاد الشهر'], lastMonth: ['Mois dernier', 'الشهر اللي فات'], topClients: ['Meilleurs clients', 'أحسن الكليان'],
     perDay: ['Par jour', 'حسب النهار'], yesterdayCounted: ['Dernière clôture : ', 'آخر إغلاق: '], use: ['Utiliser', 'استعمل'], label: ['Libellé', 'الوصف'],
     closedDayInfo: ['Journée clôturée — lecture seule', 'النهار مسدود — قراءة فقط'], denomsSold: ['Cartes vendues', 'البطاقات المبيوعة'],
-    lossWarn: ['⚠ Remise supérieure à votre % d\'achat (perte)', '⚠ النسبة كبر من نسبة الشرا (خسارة)'], version: ['Version', 'النسخة'],
-    restored: ['Restauré ✔', 'ترجع ✔'], pctSaved: ['Remise enregistrée pour le client', 'النسبة تحفظات للكليان'],
-    persistOn: ['Stockage protégé ✔', 'التخزين محمي ✔'], persistOff: ['Stockage non protégé : sauvegardez souvent', 'التخزين ماشي محمي: دير نسخ ديما'],
+    lossWarn: ['Remise supérieure à votre % d\'achat (perte)', 'النسبة كبر من نسبة الشرا (خسارة)'], version: ['Version', 'النسخة'],
+    restored: ['Restauré', 'ترجع'], pctSaved: ['Remise enregistrée pour le client', 'النسبة تحفظات للكليان'],
+    persistOn: ['Stockage protégé', 'التخزين محمي'], persistOff: ['Stockage non protégé : sauvegardez souvent', 'التخزين ماشي محمي: دير نسخ ديما'],
     clientPage: ['Fiche client', 'صفحة الكليان'], visits: ['ventes', 'بيعات'], lastVisit: ['Dernière visite', 'آخر زيارة'],
     statementTitle: ['Relevé de compte', 'كشف الحساب'], purchaseT: ['Achat', 'شراء'], adjustT: ['Correction', 'تصحيح'], advance: ['Avance', 'تسبيق'], counted: ['Compté', 'المحسوب'], inStock: ['En stock', 'فالستوك'], countHelp: ['Tapez le nombre réel de cartes (vide = pas compté). L’app corrige la différence.', 'كتب العدد الحقيقي ديال البطاقات (خاوي = ما تحسبش). التطبيق كيصحح الفرق.'], noDiff: ['Aucune différence', 'ما كاين حتى فرق'],
     receiptShare: ['Reçu', 'وصل'], walkInShort: ['Passage', 'عابر'], period: ['Période', 'المدة'], count: ['Nb', 'العدد'],
@@ -84,7 +84,7 @@
     cloudTitle: ['Sauvegarde Google (Sheet + Drive)', 'نسخة ف Google (Sheet + Drive)'],
     cloudHelp: ['Chaque vente est envoyée automatiquement quand il y a internet. Si le téléphone est perdu : installer l\'appli et « Récupérer ».', 'كل بيعة كتطلع بوحدها ملي يكون الإنترنت. إلا ضاع التيليفون: نصب التطبيق و«استرجاع».'],
     cloudConn: ['Connexion Google OK', 'الاتصال مع Google مزيان'], cloudKey: ['Clé secrète', 'الكلمة السرية'], cloudTest: ['Tester', 'جرّب'], cloudSend: ['Envoyer maintenant', 'صيفط دابا'],
-    cloudRestore: ['⬇ Récupérer depuis Google (nouveau téléphone)', '⬇ استرجاع من Google (تيليفون جديد)'], cloudLast: ['Dernier envoi : ', 'آخر إرسال: '],
+    cloudRestore: ['Récupérer depuis Google (nouveau téléphone)', 'استرجاع من Google (تيليفون جديد)'], cloudLast: ['Dernier envoi : ', 'آخر إرسال: '],
     cloudGuide: ['Guide d\'installation (une fois)', 'طريقة التوجيد (مرة وحدة)'], cloudOk: ['Sauvegardé sur Google', 'تحفظ ف Google'],
     cloudFail: ['Échec de l\'envoi Google', 'ما تصيفطش لـ Google'], cloudBadUrl: ['URL ou clé manquante', 'URL ولا الكلمة ناقصين'],
     offline: ['Pas d\'internet — envoi plus tard', 'ما كاينش الإنترنت — غادي يتصيفط من بعد'],
@@ -99,6 +99,27 @@
   function t(k) { var v = L[k]; return v ? v[S && S.lang === 'ar' ? 1 : 0] : k; }
 
   /* ---------------- helpers ---------------- */
+  // One line-icon set: Lucide (ISC licence, lucide.dev), stroke = currentColor. Rule: no emoji in the UI.
+  var ICONS = {
+    'sale': '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/>',
+    'day': '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+    'clients': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    'client': '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    'walk-in': '<path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/>',
+    'stock': '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/>',
+    'more': '<path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/>',
+    'cloud': '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+    'ok': '<path d="M20 6 9 17l-5-5"/>',
+    'alert': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    'money-in': '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+    'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    'journal': '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+    'credit': '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    'settings': '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    'trash': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>'
+  };
+  function icon(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || '') + '</svg>'; }
   function $(s) { return document.querySelector(s); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmt(n) { n = Calc.r2(+n || 0); return n.toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).replace(/[  ]/g, ' '); }
@@ -157,18 +178,18 @@
   function loadDraft() { try { var d = JSON.parse(localStorage.getItem('rg-draft')); if (d && d.qty) return d; } catch (e) {} return emptyDraft(); }
 
   /* ---------------- frame ---------------- */
-  var TABS = [['vente', '🧾'], ['cloture', '📊'], ['clients', '👥'], ['stock', '📦'], ['plus', '☰']];
+  var TABS = [['vente', 'sale'], ['cloture', 'day'], ['clients', 'clients'], ['stock', 'stock'], ['plus', 'more']];
   function renderFrame() {
     document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
     var last = [S.lastBackup, S.lastCloud].filter(Boolean).sort().pop();
     var needBackup = (D.sales.length || D.clients.length) && (!last || Date.now() - new Date(last).getTime() > 36 * 3600 * 1000);
-    var cb = cloudOn() ? '<button class="warn right" style="background:' + (S.cloudErr ? '#ffb300' : cloud.dirty ? '#cfd8dc' : '#b9f6ca') + '" data-a="goCloud">☁ ' +
-      (S.cloudErr ? '⚠' : cloud.dirty ? '…' : '✔ ' + (S.lastCloud ? hm(S.lastCloud) : '')) + '</button>' : '';
+    var cb = cloudOn() ? '<button class="warn right ' + (S.cloudErr ? 'err' : cloud.dirty ? 'wait' : 'ok') + '" data-a="goCloud">' + icon('cloud') + ' ' +
+      (S.cloudErr ? icon('alert') : cloud.dirty ? '…' : icon('ok') + ' ' + (S.lastCloud ? hm(S.lastCloud) : '')) + '</button>' : '';
     $('#top').innerHTML = '<div class="title">' + t('app') + '</div><div class="date">' + dmy(today()) + '</div>' +
       (cb || (needBackup ? '<button class="warn right" data-a="goBackup">' + t('backupWarn') + '</button>' : ''));
     var cur = st.tab === 'client' ? 'clients' : (['journal', 'rapports', 'reglages'].indexOf(st.tab) >= 0 ? 'plus' : st.tab);
     $('#nav').innerHTML = TABS.map(function (x) {
-      return '<button class="' + (cur === x[0] ? 'on' : '') + '" data-a="tab" data-t="' + x[0] + '"><span class="ic">' + x[1] + '</span>' + t(x[0]) + '</button>';
+      return '<button class="' + (cur === x[0] ? 'on' : '') + '" data-a="tab" data-t="' + x[0] + '">' + icon(x[1]) + '<span>' + t(x[0]) + '</span></button>';
     }).join('');
   }
   function render() {
@@ -196,7 +217,7 @@
     if (!ops.some(function (o) { return o.id === d.op; })) d.op = (ops[0] || {}).id;
     var o = op(d.op), pp = draftPcts(), stock = Calc.stockLevels(D.moves, D.sales), bal = balanceOf(c);
     var h = '';
-    h += '<div class="card clientbar ' + (d.clientId ? '' : 'none') + '" data-a="pickClient"><div class="av">' + (c ? '🏪' : '👤') + '</div><div class="grow">' +
+    h += '<div class="card clientbar ' + (d.clientId ? '' : 'none') + '" data-a="pickClient"><div class="av">' + icon(c ? 'client' : 'walk-in') + '</div><div class="grow">' +
       (c ? '<b>' + esc(c.name) + '</b><div class="small muted">' + esc([c.shop, c.area].filter(Boolean).join(' · ')) + '</div>'
         : '<b>' + t('chooseClient') + '</b><div class="small muted">' + t('walkIn') + '</div>') + '</div>' +
       (c && bal > 0 ? '<span class="badge red">' + dh(bal) + '</span>' : '') + '<span class="small muted">' + t('change') + ' ›</span></div>';
@@ -246,7 +267,7 @@
       });
       h += '<div class="kv small"><span>' + t('face') + ' ' + dh(r.face) + '</span><span>' + t('discount') + ' ' + dh(r.discount) + '</span></div>';
     } else h += '<div class="kv small"><span>' + t('emptySale') + '</span></div>';
-    h += '<div class="grand"><span>' + t('toPay') + '</span><span>' + dh(r.total) + '</span></div>';
+    h += '<div class="grand"><span>' + t('toPay') + '</span><span>' + fmt(r.total) + ' <span class="cur">DH</span></span></div>';
     if (c && bal > 0) h += '<div class="kv small"><span>' + t('oldDebt') + '</span><span>' + dh(bal) + '</span></div>';
     h += '</div>';
     $('#summary').innerHTML = h;
@@ -426,7 +447,7 @@
     h += '<div class="card" style="margin-top:8px"><h2>' + esc(c.name) + '</h2><div class="muted small">' + esc([c.shop, c.area, c.phone].filter(Boolean).join(' · ')) + '</div>' +
       (c.note ? '<div class="small">' + esc(c.note) + '</div>' : '') +
       '<div class="row" style="margin-top:8px">' + (c.phone ? '<a class="btn" href="tel:' + esc(c.phone) + '">' + t('call') + '</a><button class="btn" data-a="waClient">WhatsApp</button>' : '') +
-      '<button class="btn" data-a="editClient">' + t('edit') + '</button><button class="btn primary" data-a="saleForClient">🧾 ' + t('vente') + '</button></div></div>';
+      '<button class="btn" data-a="editClient">' + t('edit') + '</button><button class="btn primary" data-a="saleForClient">' + icon('sale') + ' ' + t('vente') + '</button></div></div>';
     h += '<div class="card"><div class="kv"><span>' + t('balance') + '</span><span class="big ' + (bal > 0 ? 'red' : 'green') + '">' + balTxt(bal) + '</span></div>' +
       (c.creditLimit ? '<div class="small muted">' + t('creditLimit') + ' : ' + dh(c.creditLimit) + '</div>' : '') +
       '<div class="row" style="margin-top:8px"><button class="btn primary grow" data-a="collect">' + t('collect') + '</button><button class="btn grow" data-a="statement">' + t('statement') + '</button></div>' +
@@ -449,7 +470,7 @@
           (cx ? ' · ' + t('cancelled') : '') + (s.note ? ' · ' + esc(s.note) : '') + '</div></div><span class="small muted">' + dh(e.after) + '</span></div>';
       }
       var p = e.rec;
-      return '<div class="li ' + (p.cancelled ? 'cx' : '') + '" data-a="payActions" data-id="' + p.id + '"><div class="grow"><b class="green">💵 ' + t('payment') + ' ' + dh(p.amount) + '</b> <span class="small muted">' + dm(p.date) + '</span>' +
+      return '<div class="li ' + (p.cancelled ? 'cx' : '') + '" data-a="payActions" data-id="' + p.id + '"><div class="grow"><b class="green">' + icon('money-in', 'sm') + ' ' + t('payment') + ' ' + dh(p.amount) + '</b> <span class="small muted">' + dm(p.date) + '</span>' +
         (p.note ? '<div class="small">' + esc(p.note) + '</div>' : '') + '</div><span class="small muted">' + dh(e.after) + '</span></div>';
     }).join('') || '<p class="muted center">' + t('noData') + '</p>') + '</div>';
     return h;
@@ -620,7 +641,7 @@
   }
   function kpiHtml(items) {
     return '<div class="kpis">' + items.map(function (x) {
-      return '<div class="kpi"><div class="kl">' + x[0] + '</div><div class="kn ' + (x[2] || '') + '">' + x[1] + '</div>' + (x[3] ? '<div class="ks">' + x[3] + '</div>' : '') + '</div>';
+      return '<div class="kpi"><div class="kl">' + x[0] + '</div><div class="kn ' + (x[2] || '') + '">' + String(x[1]).replace(/ DH$/, ' <span class="cur">DH</span>') + '</div>' + (x[3] ? '<div class="ks">' + x[3] + '</div>' : '') + '</div>';
     }).join('') + '</div>';
   }
   function renderCloture() {
@@ -629,24 +650,24 @@
     var prev = D.days.filter(function (x) { return x.day < day && x.closed && x.countedCash != null; }).sort(function (a, b) { return b.day.localeCompare(a.day); })[0];
     var daySales = D.sales.filter(function (x) { return x.day === day; });
     var h = '<div class="row nowrap"><h2 class="grow">' + t('cloture') + '</h2><input type="date" data-c="closeDay" value="' + day + '" style="width:auto"></div>';
-    h += '<p class="small ' + (closed ? 'amber' : 'green') + '">' + (closed ? '🔒 ' + t('closedAt') + ' ' + dm(rec.closedAt) : t('open_')) + '</p>';
+    h += '<p class="small ' + (closed ? 'amber' : 'green') + '">' + (closed ? icon('lock', 'sm') + ' ' + t('closedAt') + ' ' + dm(rec.closedAt) : t('open_')) + '</p>';
     h += kpiHtml([
       [t('sales'), dh(s.sales.total), '', s.salesCount + ' · ' + Calc.denomGrid(daySales, S).total.qty + ' ' + t('cards')],
       [t('cashIn'), dh(s.cashFromSales + s.debtsCollected), 'green', t('debtsCollected').replace('+ ', '') + ' ' + fmt(s.debtsCollected)],
       [t('newCredit'), dh(s.newCredit), s.newCredit ? 'red' : '', t('totalDebt') + ' ' + fmt(s.totalDebt)],
       [t('netProfit').split(' (')[0], s.netProfit === null ? '—' : dh(s.netProfit), 'green', s.profit === null ? t('profitShort') : t('expensesT') + ' ' + fmt(s.expensesTotal)]
     ]);
-    h += '<div class="card"><h3>🧾 ' + t('denomsSold') + '</h3>' + gridHtml(daySales) + '</div>';
-    h += '<div class="card"><div class="row nowrap"><h3 class="grow">📋 ' + t('detailTitle') + ' (' + daySales.filter(function (x) { return x.status !== 'cancelled'; }).length + ')</h3>' +
+    h += '<div class="card"><h3>' + icon('sale') + ' ' + t('denomsSold') + '</h3>' + gridHtml(daySales) + '</div>';
+    h += '<div class="card"><div class="row nowrap"><h3 class="grow">' + icon('journal') + ' ' + t('detailTitle') + ' (' + daySales.filter(function (x) { return x.status !== 'cancelled'; }).length + ')</h3>' +
       '<button class="btn sm" data-a="shareDetail">' + t('share') + '</button></div>' + detailHtml(daySales) + '</div>';
     // 1. cash
-    h += '<div class="card"><h3>💵 ' + t('cash') + '</h3><label class="f">' + t('openingCash') + '</label><input data-c="openingCash" inputmode="decimal" ' + dis + ' value="' + (rec.openingCash != null ? rec.openingCash : '') + '">' +
+    h += '<div class="card"><h3>' + icon('money-in') + ' ' + t('cash') + '</h3><label class="f">' + t('openingCash') + '</label><input data-c="openingCash" inputmode="decimal" ' + dis + ' value="' + (rec.openingCash != null ? rec.openingCash : '') + '">' +
       (prev && rec.openingCash == null && !closed ? '<div class="small muted">' + t('yesterdayCounted') + dh(prev.countedCash) + ' <button class="btn sm" data-a="useLastCount" data-v="' + prev.countedCash + '">' + t('use') + '</button></div>' : '') +
       '<div class="kv"><span>' + t('cashSales') + '</span><span>' + dh(s.cashFromSales) + '</span></div>' +
       '<div class="kv"><span>' + t('debtsCollected') + '</span><span>' + dh(s.debtsCollected) + '</span></div>' +
       '<div class="kv"><span>' + t('expenses') + '</span><span>' + dh(s.expensesTotal) + '</span></div>';
     D.expenses.filter(function (e) { return e.day === day && !e.cancelled; }).forEach(function (e) {
-      h += '<div class="kv small muted"><span>· ' + esc(e.label) + '</span><span>' + dh(e.amount) + (closed ? '' : ' <button class="btn sm danger" data-a="delExpense" data-id="' + e.id + '">✕</button>') + '</span></div>';
+      h += '<div class="kv small muted"><span>· ' + esc(e.label) + '</span><span>' + dh(e.amount) + (closed ? '' : ' <button class="btn sm danger" data-a="delExpense" data-id="' + e.id + '" aria-label="' + t('cancel') + '">' + icon('x', 'sm') + '</button>') + '</span></div>';
     });
     if (!closed) h += '<button class="btn sm" data-a="addExpense">' + t('addExpense') + '</button>';
     h += '<div class="kv total"><span>' + t('expected') + '</span><span>' + dh(s.expected) + '</span></div>' +
@@ -654,7 +675,7 @@
       (s.gap !== null ? '<div class="kv total"><span>' + t('gap') + '</span><span class="' + (Math.abs(s.gap) < 0.01 ? 'green' : 'red') + '">' + (s.gap > 0 ? '+' : '') + dh(s.gap) + '</span></div>' : '') + '</div>';
     // 3. credit
     var bals = Calc.allBalances(D), top = D.clients.filter(function (c) { return bals[c.id] > 0; }).sort(function (a, b) { return bals[b.id] - bals[a.id]; }).slice(0, 5);
-    h += '<div class="card"><h3>📒 ' + t('credit') + '</h3><div class="kv"><span>' + t('newCredit') + '</span><span class="red">' + dh(s.newCredit) + '</span></div>' +
+    h += '<div class="card"><h3>' + icon('credit') + ' ' + t('credit') + '</h3><div class="kv"><span>' + t('newCredit') + '</span><span class="red">' + dh(s.newCredit) + '</span></div>' +
       '<div class="kv"><span>' + t('debtsCollected').replace('+ ', '') + '</span><span class="green">' + dh(s.debtsCollected) + '</span></div>' +
       '<div class="kv total"><span>' + t('totalDebt') + '</span><span class="red">' + dh(s.totalDebt) + '</span></div>' +
       (top.length ? '<div class="small muted" style="margin-top:6px">' + t('topDebtors') + '</div>' + top.map(function (c) {
@@ -663,7 +684,7 @@
     // 5. stock
     var stock = Calc.stockLevels(D.moves, D.sales), low = [], known = {};
     D.moves.forEach(function (m) { known[m.op + '|' + m.denom] = 1; });
-    h += '<div class="card"><h3>📦 ' + t('stockLeft') + '</h3>' + activeOps().map(function (o) {
+    h += '<div class="card"><h3>' + icon('stock') + ' ' + t('stockLeft') + '</h3>' + activeOps().map(function (o) {
       return '<div class="small"><b style="color:' + o.color + '">' + esc(o.name) + '</b> ' + opDenoms(o).map(function (d) {
         var k = o.id + '|' + d, q = stock[k] || 0, mn = S.lowStock[k] != null ? S.lowStock[k] : S.lowStockDefault;
         if (q <= mn && (known[k] || q < 0)) low.push(o.name + ' ' + d + ' (' + fmt(q) + ')');
@@ -700,8 +721,8 @@
 
   /* ================= PLUS / RAPPORTS / RÉGLAGES ================= */
   function renderPlus() {
-    return '<h2>' + t('plus') + '</h2>' + [['journal', '📋'], ['rapports', '📊'], ['reglages', '⚙️']].map(function (x) {
-      return '<button class="btn block huge" style="margin-bottom:8px;text-align:start" data-a="tab" data-t="' + x[0] + '">' + x[1] + ' ' + t(x[0]) + '</button>';
+    return '<h2>' + t('plus') + '</h2>' + [['journal', 'journal'], ['rapports', 'day'], ['reglages', 'settings']].map(function (x) {
+      return '<button class="btn block huge" style="margin-bottom:8px;text-align:start" data-a="tab" data-t="' + x[0] + '">' + icon(x[1]) + ' ' + t(x[0]) + '</button>';
     }).join('') + '<div class="card"><h3>' + t('backup') + '</h3><p class="small muted">' + t('lastBackup') + (S.lastBackup ? dm(S.lastBackup) : t('never')) + '</p>' +
       '<div class="row"><button class="btn primary grow" data-a="exportJson">' + t('download') + '</button>' + (navigator.canShare ? '<button class="btn grow" data-a="shareJson">' + t('share') + '</button>' : '') + '</div></div>';
   }
@@ -723,7 +744,7 @@
       '<div class="kv"><span>' + t('newCredit') + '</span><span class="red">' + dh(agg.credit) + '</span></div><div class="kv"><span>' + t('debtsCollected').replace('+ ', '') + '</span><span class="green">' + dh(payT) + '</span></div>' +
       '<div class="kv"><span>' + t('expensesT') + '</span><span>' + dh(expT) + '</span></div>' +
       (agg.profit === null ? '<p class="small amber">' + t('profitMissing') + '</p>' : '<div class="kv total"><span>' + t('netProfit') + '</span><span class="green">' + dh(agg.profit - expT) + '</span></div>') + '</div>';
-    h += '<div class="card"><h3>🧾 ' + t('denomsSold') + '</h3>' + gridHtml(sales) + '</div>';
+    h += '<div class="card"><h3>' + icon('sale') + ' ' + t('denomsSold') + '</h3>' + gridHtml(sales) + '</div>';
     h += '<div class="card"><h3>' + t('salesByOp') + '</h3><table class="t"><tr><th></th><th>' + t('cards') + '</th><th>' + t('face') + '</th><th>' + t('cashIn') + '</th><th>' + t('profit') + '</th></tr>' +
       Object.keys(agg.perOp).filter(function (k) { return agg.perOp[k].cards; }).map(function (k) {
         var x = agg.perOp[k];
@@ -742,7 +763,7 @@
     h += '<div class="card"><h3>' + t('perDay') + '</h3><table class="t"><tr><th>' + t('date') + '</th><th>' + t('count') + '</th><th>' + t('sales') + '</th><th>' + t('profit') + '</th></tr>' +
       Object.keys(days).sort().reverse().map(function (d) {
         var a = Calc.aggregateSales(days[d], S);
-        return '<tr><td>' + dmy(d) + (isClosed(d) ? ' 🔒' : '') + '</td><td>' + a.count + '</td><td>' + fmt(a.total) + '</td><td>' + (a.profit === null ? '—' : fmt(a.profit)) + '</td></tr>';
+        return '<tr><td>' + dmy(d) + (isClosed(d) ? ' ' + icon('lock', 'sm') : '') + '</td><td>' + a.count + '</td><td>' + fmt(a.total) + '</td><td>' + (a.profit === null ? '—' : fmt(a.profit)) + '</td></tr>';
       }).join('') + '</table></div>';
     return h;
   }
@@ -769,14 +790,14 @@
       '<button class="btn block" style="margin-top:8px" data-a="exportCsv">' + t('exportCsv') + '</button>' +
       '<label class="btn block" style="margin-top:8px;text-align:center">' + t('restore') + '<input type="file" accept="application/json,.json" data-c="restoreFile" style="display:none"></label>' +
       '<p class="small muted" id="persistInfo"></p></div>';
-    h += '<div class="card" id="cloudCard"><h3>☁ ' + t('cloudTitle') + '</h3><p class="small muted">' + t('cloudHelp') + '</p>' +
+    h += '<div class="card" id="cloudCard"><h3>' + icon('cloud') + ' ' + t('cloudTitle') + '</h3><p class="small muted">' + t('cloudHelp') + '</p>' +
       '<label class="f">URL (…/exec)</label><input id="cloudUrl" value="' + esc(S.cloudUrl || '') + '" placeholder="https://script.google.com/macros/s/…/exec">' +
       '<label class="f">' + t('cloudKey') + '</label><input id="cloudKey" type="password" value="' + esc(S.cloudKey || '') + '">' +
       '<div class="row" style="margin-top:8px"><button class="btn grow" data-a="cloudTest">' + t('cloudTest') + '</button><button class="btn primary grow" data-a="cloudSend">' + t('cloudSend') + '</button></div>' +
       '<button class="btn block" style="margin-top:8px" data-a="cloudRestore">' + t('cloudRestore') + '</button>' +
-      '<p class="small ' + (S.cloudErr ? 'red' : 'muted') + '">' + (S.cloudErr ? '⚠ ' + esc(S.cloudErr) : t('cloudLast') + (S.lastCloud ? dm(S.lastCloud) : t('never'))) + '</p>' +
+      '<p class="small ' + (S.cloudErr ? 'red' : 'muted') + '">' + (S.cloudErr ? icon('alert', 'sm') + ' ' + esc(S.cloudErr) : t('cloudLast') + (S.lastCloud ? dm(S.lastCloud) : t('never'))) + '</p>' +
       '<a class="small" href="https://github.com/zbobo2/recharge-gestion/blob/main/google/SETUP.md" target="_blank">' + t('cloudGuide') + '</a></div>';
-    h += '<div class="card" style="border:1px solid #f1c4c4"><h3 class="red">🗑 ' + t('resetTitle') + '</h3><p class="small muted">' + t('resetHelp') + '</p>' +
+    h += '<div class="card" style="border:1px solid var(--red-bg)"><h3 class="red">' + icon('trash') + ' ' + t('resetTitle') + '</h3><p class="small muted">' + t('resetHelp') + '</p>' +
       '<button class="btn danger block" data-a="resetData">' + t('resetBtn') + '</button></div>';
     h += '<p class="small muted center">' + t('version') + ' ' + VERSION + '</p>';
     setTimeout(function () {
@@ -998,7 +1019,7 @@
     cloudTest: async function () {
       var url = $('#cloudUrl').value.trim(), key = $('#cloudKey').value.trim();
       if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) return toast(t('cloudBadUrl'));
-      try { await cloudCall({ action: 'ping' }, url, key); S.cloudUrl = url; S.cloudKey = key; S.cloudErr = ''; await saveSettings(); toast('✔ ' + t('cloudConn')); render(); }
+      try { await cloudCall({ action: 'ping' }, url, key); S.cloudUrl = url; S.cloudKey = key; S.cloudErr = ''; await saveSettings(); toast( t('cloudConn')); render(); }
       catch (e) { toast(t('cloudFail') + ' : ' + (e.message || e)); }
     },
     cloudSend: async function () {
@@ -1120,7 +1141,7 @@
   function lockScreen() {
     return new Promise(function (res) {
       var div = document.createElement('div'); div.className = 'lock';
-      div.innerHTML = '<div style="font-size:2rem">🔒</div><div>' + t('app') + '</div><input type="password" inputmode="numeric" id="lockIn" autofocus>';
+      div.innerHTML = '<div>' + icon('lock', 'lg') + '</div><div>' + t('app') + '</div><input type="password" inputmode="numeric" id="lockIn" autofocus>';
       document.body.appendChild(div);
       var inp = div.querySelector('input');
       inp.addEventListener('input', async function () {

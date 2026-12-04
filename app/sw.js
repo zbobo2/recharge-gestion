@@ -1,6 +1,6 @@
 /* Offline cache. Bump CACHE when files change so phones get the new version. */
 var CACHE = 'recharge-v1.2.0';
-var FILES = ['./', './index.html', './app.css', './calc.js', './db.js', './app.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+var FILES = ['./', './index.html', './tokens.css', './app.css', './calc.js', './db.js', './app.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

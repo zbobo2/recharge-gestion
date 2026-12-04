@@ -1,0 +1,22 @@
+{
+  "_note": "Only colour source of the Recharge app. Rule (design.md, sector Telecom/recharge): neutral grey base, NO accent; operator colours (IAM/Inwi/Orange) are data only. app/tokens.css is generated: node tools/tokens.js",
+  "font": "Inter, system-ui, \"Noto Sans Arabic\", sans-serif",
+  "radius": 14,
+  "light": {
+    "bg": "#F3F4F6", "card": "#FFFFFF", "ink": "#111827", "muted": "#5B6472", "line": "#E2E5EA",
+    "brand": "#1F2933", "brand2": "#111827", "onBrand": "#FFFFFF",
+    "soft": "#EEF0F3", "hl": "#EEF2F7",
+    "red": "#B42318", "redBg": "#FDECEC", "green": "#1B7F3B", "greenBg": "#E7F6EC", "amber": "#9A5B00", "amberBg": "#FFF4E0"
+  },
+  "dark": {
+    "bg": "#0F1115", "card": "#191C22", "ink": "#ECEFF3", "muted": "#9AA3AF", "line": "#2A2F37",
+    "brand": "#2B323C", "brand2": "#3A424D", "onBrand": "#F3F4F6",
+    "soft": "#222730", "hl": "#20262F",
+    "red": "#F87171", "redBg": "#3A1D1D", "green": "#4ADE80", "greenBg": "#16301F", "amber": "#FBBF24", "amberBg": "#3A2C10"
+  },
+  "icons": {
+    "sale": "receipt-text", "day": "chart-column", "clients": "users", "client": "user", "walk-in": "circle-user",
+    "stock": "package", "more": "menu", "cloud": "cloud", "ok": "check", "alert": "triangle-alert", "money-in": "banknote",
+    "lock": "lock", "journal": "clipboard-list", "credit": "book-open", "settings": "settings", "x": "x", "trash": "trash-2"
+  }
+}

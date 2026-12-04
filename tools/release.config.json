@@ -3,7 +3,7 @@
   "swJs": "app/sw.js",
   "cachePrefix": "recharge-v",
   "tests": ["node tests/calc.test.js", "node tests/gas.test.js"],
-  "commitPaths": ["app", "tests", "tools", "google", "README.md"],
+  "commitPaths": ["app", "tests", "tools", "google", "README.md", "design-tokens.json"],
   "commitTrailer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
   "liveAppJs": "https://zbobo2.github.io/recharge-gestion/app.js",
   "pollMinutes": 8
