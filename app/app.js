@@ -76,7 +76,7 @@
     restored: ['Restauré ✔', 'ترجع ✔'], pctSaved: ['Remise enregistrée pour le client', 'النسبة تحفظات للكليان'],
     persistOn: ['Stockage protégé ✔', 'التخزين محمي ✔'], persistOff: ['Stockage non protégé : sauvegardez souvent', 'التخزين ماشي محمي: دير نسخ ديما'],
     clientPage: ['Fiche client', 'صفحة الكليان'], visits: ['ventes', 'بيعات'], lastVisit: ['Dernière visite', 'آخر زيارة'],
-    statementTitle: ['Relevé de compte', 'كشف الحساب'], purchaseT: ['Achat', 'شراء'], adjustT: ['Correction', 'تصحيح'],
+    statementTitle: ['Relevé de compte', 'كشف الحساب'], purchaseT: ['Achat', 'شراء'], adjustT: ['Correction', 'تصحيح'], advance: ['Avance', 'تسبيق'], counted: ['Compté', 'المحسوب'], inStock: ['En stock', 'فالستوك'], countHelp: ['Tapez le nombre réel de cartes (vide = pas compté). L’app corrige la différence.', 'كتب العدد الحقيقي ديال البطاقات (خاوي = ما تحسبش). التطبيق كيصحح الفرق.'], noDiff: ['Aucune différence', 'ما كاين حتى فرق'],
     receiptShare: ['Reçu', 'وصل'], walkInShort: ['Passage', 'عابر'], period: ['Période', 'المدة'], count: ['Nb', 'العدد'],
     restoreDone: ['Données restaurées', 'المعطيات ترجعو'], exportOk: ['Sauvegarde créée', 'النسخة تصاوبات'], expensesT: ['Dépenses', 'المصاريف'],
     lastBackup: ['Dernière sauvegarde : ', 'آخر نسخة: '], never: ['jamais', 'عمرك'], settingsSaved: ['Réglages enregistrés', 'الإعدادات تحفظات'],
@@ -113,6 +113,7 @@
   function client(id) { return D.clients.filter(function (c) { return c.id === id; })[0] || null; }
   function dayRec(day) { return D.days.filter(function (d) { return d.day === day; })[0] || null; }
   function isClosed(day) { var r = dayRec(day); return !!(r && r.closed); }
+  function balTxt(b) { return b < 0 ? t('advance') + ' ' + dh(-b) : dh(b); }
   function balanceOf(c) { return c ? Calc.clientBalance(c, D.sales, D.payments) : 0; }
   function nowIso() { return new Date().toISOString(); }
 
@@ -325,7 +326,7 @@
     lines.push(t('toPay') + ' : ' + dh(sale.total));
     lines.push(t('paid') + ' : ' + dh(sale.paid));
     if (sale.credit) lines.push(t('credit') + ' : ' + dh(sale.credit));
-    if (c) lines.push(t('balance') + ' : ' + dh(balanceOf(c)));
+    if (c) lines.push(t('balance') + ' : ' + balTxt(balanceOf(c)));
     return lines.join('\n');
   }
   function showReceipt(sale, change) {
@@ -426,7 +427,7 @@
       (c.note ? '<div class="small">' + esc(c.note) + '</div>' : '') +
       '<div class="row" style="margin-top:8px">' + (c.phone ? '<a class="btn" href="tel:' + esc(c.phone) + '">' + t('call') + '</a><button class="btn" data-a="waClient">WhatsApp</button>' : '') +
       '<button class="btn" data-a="editClient">' + t('edit') + '</button><button class="btn primary" data-a="saleForClient">🧾 ' + t('vente') + '</button></div></div>';
-    h += '<div class="card"><div class="kv"><span>' + t('balance') + '</span><span class="big ' + (bal > 0 ? 'red' : 'green') + '">' + dh(bal) + '</span></div>' +
+    h += '<div class="card"><div class="kv"><span>' + t('balance') + '</span><span class="big ' + (bal > 0 ? 'red' : 'green') + '">' + balTxt(bal) + '</span></div>' +
       (c.creditLimit ? '<div class="small muted">' + t('creditLimit') + ' : ' + dh(c.creditLimit) + '</div>' : '') +
       '<div class="row" style="margin-top:8px"><button class="btn primary grow" data-a="collect">' + t('collect') + '</button><button class="btn grow" data-a="statement">' + t('statement') + '</button></div>' +
       '<div class="sep"></div><div class="row small">' + S.operators.map(function (o) {
@@ -455,7 +456,7 @@
   }
   function collectModal(c) {
     var bal = balanceOf(c);
-    modal('<h3>' + t('collect') + ' — ' + esc(c.name) + '</h3><div class="kv"><span>' + t('balance') + '</span><b class="red">' + dh(bal) + '</b></div>' +
+    modal('<h3>' + t('collect') + ' — ' + esc(c.name) + '</h3><div class="kv"><span>' + t('balance') + '</span><b class="' + (bal > 0 ? 'red' : 'green') + '">' + balTxt(bal) + '</b></div>' +
       '<label class="f">' + t('amount') + '</label><input id="colAmt" inputmode="decimal" value="' + (bal > 0 ? bal : '') + '">' +
       '<label class="f">' + t('note') + '</label><input id="colNote">' +
       '<div class="row" style="margin-top:12px"><button class="btn grow" data-a="closeModal">' + t('cancel') + '</button><button class="btn primary grow" data-a="saveCollect">' + t('save') + '</button></div>');
@@ -466,7 +467,7 @@
       if (e.k === 's') lines.push(dm(e.date) + ' ' + t('vente') + ' ' + dh(e.rec.total) + (e.rec.credit ? ' (' + t('credit') + ' ' + dh(e.rec.credit) + ')' : ''));
       else lines.push(dm(e.date) + ' ' + t('payment') + ' −' + dh(e.rec.amount));
     });
-    lines.push(t('balance') + ' : ' + dh(balanceOf(c)));
+    lines.push(t('balance') + ' : ' + balTxt(balanceOf(c)));
     return lines.join('\n');
   }
 
@@ -550,15 +551,19 @@
       '<label class="f">' + t('note') + '</label><input id="purNote">' +
       '<div class="row" style="margin-top:12px"><button class="btn grow" data-a="closeModal">' + t('cancel') + '</button><button class="btn primary grow" data-a="savePurchase" data-op="' + o.id + '">' + t('save') + '</button></div>');
   }
-  function adjustModal() {
-    modal('<h3>' + t('adjust') + '</h3><label class="f">' + t('operators') + '</label><select id="adjOp" data-c="adjOp">' + activeOps().map(function (o) { return '<option value="' + o.id + '">' + esc(o.name) + '</option>'; }).join('') + '</select>' +
-      '<label class="f">' + t('denom') + '</label><select id="adjDen"></select>' +
-      '<label class="f">' + t('qty') + ' (+ / −)</label><input id="adjQty" inputmode="numeric" placeholder="-1">' +
-      '<label class="f">' + t('reason') + '</label><input id="adjNote">' +
-      '<div class="row" style="margin-top:12px"><button class="btn grow" data-a="closeModal">' + t('cancel') + '</button><button class="btn primary grow" data-a="saveAdjust">' + t('save') + '</button></div>');
-    fillAdjDen();
+  /** Stock count: every card of one operator on one screen; the app saves only the differences as corrections. */
+  function adjustModal(opId) {
+    var o = op(opId || (activeOps()[0] || {}).id), stock = Calc.stockLevels(D.moves, D.sales);
+    modal('<h3>' + t('adjust') + '</h3><div class="optabs">' + activeOps().map(function (x) {
+      var on = x.id === o.id;
+      return '<button class="optab ' + (on ? 'on' : '') + '" style="border-color:' + x.color + ';' + (on ? 'background:' + x.color : 'color:' + x.color) + '" data-a="adjustOp" data-op="' + x.id + '">' + esc(x.name) + '</button>';
+    }).join('') + '</div><p class="small muted">' + t('countHelp') + '</p>' + opDenoms(o).map(function (d) {
+      var q = stock[o.id + '|' + d] || 0;
+      return '<div class="row nowrap" style="margin:4px 0"><b class="grow">' + fmt(d) + ' DH</b><span class="small muted" style="margin-right:8px">' + t('inStock') + ' ' + fmt(q) + '</span>' +
+        '<input style="width:90px" class="cq" data-d="' + d + '" data-have="' + q + '" inputmode="numeric" placeholder="' + t('counted') + '"></div>';
+    }).join('') + '<label class="f">' + t('reason') + '</label><input id="adjNote">' +
+      '<div class="row" style="margin-top:12px"><button class="btn grow" data-a="closeModal">' + t('cancel') + '</button><button class="btn primary grow" data-a="saveAdjust" data-op="' + o.id + '">' + t('save') + '</button></div>');
   }
-  function fillAdjDen() { var o = op($('#adjOp').value); $('#adjDen').innerHTML = opDenoms(o).map(function (d) { return '<option value="' + d + '">' + fmt(d) + ' DH</option>'; }).join(''); }
 
   /* ================= CLÔTURE ================= */
   function gridHtml(sales) {
@@ -946,11 +951,18 @@
       await DB.putMany(pairs); closeModal(); toast(t('saved') + ' ' + dh(face)); render();
     },
     adjust: function () { adjustModal(); },
-    saveAdjust: async function () {
-      var q = Calc.num($('#adjQty').value); if (!q) return;
-      await DB.put('moves', { id: DB.uid(), date: nowIso(), day: today(), op: $('#adjOp').value, denom: +$('#adjDen').value, qty: q, type: 'adjust', note: $('#adjNote').value.trim() });
-      closeModal(); toast(t('saved')); render();
+    adjustOp: function (ds) { adjustModal(ds.op); },
+    saveAdjust: async function (ds) {
+      var date = nowIso(), note = $('#adjNote').value.trim(), pairs = [];
+      document.querySelectorAll('.cq').forEach(function (inp) {
+        var c = Calc.num(inp.value); if (c === null || c < 0) return;
+        var diff = c - Calc.num(inp.dataset.have);
+        if (diff) pairs.push(['moves', { id: DB.uid(), date: date, day: today(), op: ds.op, denom: +inp.dataset.d, qty: diff, type: 'adjust', note: note || t('counted') }]);
+      });
+      if (!pairs.length) { closeModal(); return toast(t('noDiff')); }
+      await DB.putMany(pairs); closeModal(); toast(t('saved') + ' (' + pairs.length + ')'); render();
     },
+
     // clôture
     addExpense: function () {
       modal('<h3>' + t('addExpense') + '</h3><label class="f">' + t('label') + '</label><input id="exLabel"><label class="f">' + t('amount') + '</label><input id="exAmt" inputmode="decimal">' +
