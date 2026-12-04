@@ -13,7 +13,7 @@ const ctx = {
   LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
   ContentService: { MimeType: { JSON: 'json' }, createTextOutput: s => ({ s, setMimeType() { return this; } }) },
   DriveApp: { getFoldersByName: () => it([folder]), createFolder: () => folder },
-  SpreadsheetApp: { getActive: () => ({ getSheetByName: n => sheets[n] || null, insertSheet: n => (sheets[n] = sheet(n)) }) },
+  SpreadsheetApp: { getActive: () => ({ getName: () => 'Untitled spreadsheet', rename() {}, getSheetByName: n => sheets[n] || null, insertSheet: n => (sheets[n] = sheet(n)) }) },
   JSON, String, Object, Date
 };
 vm.createContext(ctx);

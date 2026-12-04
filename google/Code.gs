@@ -14,6 +14,8 @@ function setup() {
     p.setProperty('KEY', k);
   }
   folder_();
+  var ss = SpreadsheetApp.getActive();
+  if (ss && /^(Untitled|Feuille|Sans titre)/i.test(ss.getName())) ss.rename('Recharge Gestion');
   Logger.log('CLE A COPIER DANS L\'APPLI : ' + k);
 }
 
